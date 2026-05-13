@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Susan Pu Team Daily</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111209;color:#E8E2D9;font-family:"Crimson Pro",Georgia,serif;min-height:100vh;background-image:radial-gradient(ellipse at 20% 20%,rgba(200,169,110,0.05) 0%,transparent 50%)}
+select option{background:#1A1A14;color:#E8E2D9}
+input::placeholder,textarea::placeholder{color:rgba(138,155,176,0.4)!important}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(200,169,110,0.2);border-radius:2px}
+.topbar{border-bottom:1px solid rgba(255,255,255,0.07);padding:0 24px;position:sticky;top:0;background:rgba(17,18,9,0.94);backdrop-filter:blur(12px);z-index:100}
+.topbar-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#C8A96E,#B8924A);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#1A1610;font-family:"Playfair Display",serif}
+.logo-text .t1{font-size:13px;font-weight:600;color:#E8E2D9;font-family:"Playfair Display",serif;line-height:1.2}
+.logo-text .t2{font-size:10px;letter-spacing:0.5px}
+.nav-tabs{display:flex;gap:2px}
+.nav-tab{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:500;background:transparent;color:#8A9BB0;border-bottom:2px solid transparent;transition:all 0.15s;font-family:inherit}
+.nav-tab.active{background:rgba(200,169,110,0.15);color:#C8A96E;border-bottom-color:#C8A96E}
+.btn-logout{font-size:12px;color:#8A9BB0;background:none;border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:5px 12px;cursor:pointer;font-family:inherit}
+.main{max-width:980px;margin:0 auto;padding:28px 24px}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px}
+.section-head{margin-bottom:24px}
+.section-head h2{display:flex;align-items:center;gap:10px;font-size:20px;color:#E8E2D9;font-family:"Playfair Display",Georgia,serif;font-weight:600;margin-bottom:4px}
+.section-head h2::before{content:"";width:3px;height:22px;background:#C8A96E;border-radius:2px;flex-shrink:0;display:inline-block}
+.section-head p{color:#8A9BB0;font-size:12px;margin-left:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.col2{grid-column:span 2}
+.fld label{display:block;font-size:11px;color:#8A9BB0;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:5px}
+.req{color:#C8736E;margin-left:2px}
+input[type=text],input[type=password],input[type=date],select,textarea{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:9px 13px;color:#E8E2D9;font-size:13px;outline:none;width:100%;font-family:inherit;transition:border-color 0.2s}
+input:focus,select:focus,textarea:focus{border-color:#C8A96E}
+select{appearance:none;cursor:pointer}
+textarea{resize:vertical;line-height:1.6}
+input[type=range]{width:100%;accent-color:#C8A96E;cursor:pointer;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:opacity 0.2s;font-family:inherit;white-space:nowrap}
+.btn:disabled{opacity:0.45;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#C8A96E,#B8924A);color:#1A1610}
+.btn-ghost{background:transparent;color:#8A9BB0;border:1px solid rgba(255,255,255,0.12)!important}
+.btn-danger{background:rgba(200,115,110,0.1);color:#C8736E;border:1px solid rgba(200,115,110,0.3)!important}
+.btn-green{background:rgba(91,168,138,0.12);color:#5BA88A;border:1px solid rgba(91,168,138,0.3)!important}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.prio-tag{font-size:11px;padding:1px 7px;border-radius:4px}
+.progress-wrap{display:flex;align-items:center;gap:8px}
+.progress-track{flex:1;height:3px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width 0.4s}
+.progress-label{font-size:11px;font-weight:700;min-width:28px;text-align:right}
+.empty-state{text-align:center;padding:50px 0;color:#8A9BB0}
+.empty-state .icon{font-size:36px;margin-bottom:10px}
+.empty-state p{font-size:13px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal-box{background:#1A1B14;border:1px solid rgba(255,255,255,0.1);border-radius:12px;width:100%;padding:28px;margin:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-size:15px;font-weight:600;color:#C8A96E}
+.modal-close{background:none;border:none;color:#8A9BB0;cursor:pointer;font-size:20px;line-height:1}
+.tab-bar{display:flex;gap:3px;margin-bottom:18px;background:rgba(255,255,255,0.03);border-radius:10px;padding:3px}
+.tab-item{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0;border-radius:7px;border:none;cursor:pointer;font-size:13px;font-weight:500;background:transparent;color:#8A9BB0;font-family:inherit;transition:all 0.2s}
+.tab-item.active{background:rgba(200,169,110,0.18);color:#C8A96E}
+.tab-badge{font-size:10px;background:rgba(138,155,176,0.4);color:#E8E2D9;border-radius:10px;padding:1px 6px;font-weight:700}
+.tab-item.active .tab-badge{background:#C8A96E;color:#111}
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;max-width:380px;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.15);border-top-color:#C8A96E;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#8A9BB0}
+.role-switch{display:flex;background:rgba(255,255,255,0.04);border-radius:8px;padding:3px;margin-bottom:24px;gap:3px}
+.role-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0;border-radius:6px;border:none;cursor:pointer;font-size:13px;font-weight:500;background:transparent;color:#8A9BB0;font-family:inherit;transition:all 0.2s}
+.role-btn.active{background:rgba(200,169,110,0.2);color:#C8A96E}
+.err-msg{font-size:12px;color:#C8736E;padding:8px 10px;background:rgba(200,115,110,0.1);border-radius:6px;margin-bottom:12px}
+.welcome-banner{background:linear-gradient(135deg,rgba(200,169,110,0.08),rgba(91,168,138,0.05));border:1px solid rgba(200,169,110,0.15);border-radius:12px;padding:18px 22px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.expand-content{display:none;padding:0 18px 16px;border-top:1px solid rgba(255,255,255,0.06)}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading-screen"><div class="spinner"></div><div style="margin-top:8px">正在连接飞书数据...</div></div></div>
+
+<script>
+// ═══════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════
+const APP_ID     = 'cli_aa8e0f9f1278dbd1';
+const APP_SECRET = 'GA1j9nHex4stll7TuSILBfZAoc8BLtF5';
+const BASE_ID    = 'LLDUbbLnvaFdBesUzMEcIRwlnpO';
+const TODAY      = new Date().toISOString().split('T')[0];
+const PARTNER_PWD = 'SusanPu2026';
+
+// Feishu CORS proxy - we use a simple relay approach
+// Since direct Feishu API calls from HTML require CORS,
+// we use the tenant_access_token flow via a proxy
+// Actually Feishu API supports direct browser calls with proper headers
+const FS_API = 'https://open.feishu.cn/open-apis';
+
+const STATUS_CFG = {
+  '进行中':{color:'#C8A96E',bg:'rgba(200,169,110,0.12)'},
+  '已完成':{color:'#5BA88A',bg:'rgba(91,168,138,0.12)'},
+  '待启动':{color:'#8A9BB0',bg:'rgba(138,155,176,0.12)'},
+  '阻塞中':{color:'#C8736E',bg:'rgba(200,115,110,0.12)'},
+};
+const PRIO_CFG = {'高':'#C8736E','中':'#C8A96E','低':'#8A9BB0'};
+const PROJECT_TYPES = ['税务筹划','税务合规','财富管理','跨境税务','遗产规划','投资架构','税务争议','家族信托','其他'];
+
+// ═══════════════════════════════════
+// FEISHU API
+// ═══════════════════════════════════
+let _token = null;
+let _tokenExp = 0;
+let _tableIds = {}; // {members, projects, tasks, reports}
+
+async function getToken() {
+  if (_token && Date.now() < _tokenExp) return _token;
+  const r = await fetch(`${FS_API}/auth/v3/tenant_access_token/internal`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({app_id: APP_ID, app_secret: APP_SECRET})
+  });
+  const d = await r.json();
+  if (!d.tenant_access_token) throw new Error('获取飞书Token失败: ' + JSON.stringify(d));
+  _token = d.tenant_access_token;
+  _tokenExp = Date.now() + (d.expire - 60) * 1000;
+  return _token;
+}
+
+async function fsReq(method, path, body) {
+  const token = await getToken();
+  const r = await fetch(`${FS_API}${path}`, {
+    method,
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const d = await r.json();
+  if (d.code !== 0) throw new Error(`飞书API错误 [${d.code}]: ${d.msg}`);
+  return d.data;
+}
+
+async function loadTableIds() {
+  const data = await fsReq('GET', `/bitable/v1/apps/${BASE_ID}/tables?page_size=20`);
+  const tables = data.items || [];
+  // Map by name
+  const nameMap = {};
+  tables.forEach(t => { nameMap[t.name] = t.table_id; });
+  // Try exact names first, then fallback to order
+  _tableIds.members  = nameMap['数据表1'] || tables[0]?.table_id;
+  _tableIds.projects = nameMap['数据表2'] || tables[1]?.table_id;
+  _tableIds.tasks    = nameMap['数据表3'] || tables[2]?.table_id;
+  _tableIds.reports  = nameMap['数据表4'] || tables[3]?.table_id;
+  // Override with explicit names if they exist
+  if (nameMap['members'])  _tableIds.members  = nameMap['members'];
+  if (nameMap['projects']) _tableIds.projects = nameMap['projects'];
+  if (nameMap['tasks'])    _tableIds.tasks    = nameMap['tasks'];
+  if (nameMap['reports'])  _tableIds.reports  = nameMap['reports'];
+}
+
+async function getRecords(tableId) {
+  if (!tableId) return [];
+  let all = [], cursor = null;
+  do {
+    const path = `/bitable/v1/apps/${BASE_ID}/tables/${tableId}/records?page_size=100${cursor?'&page_token='+cursor:''}`;
+    const d = await fsReq('GET', path);
+    all = all.concat(d.items || []);
+    cursor = d.has_more ? d.page_token : null;
+  } while (cursor);
+  return all.map(r => ({_id: r.record_id, ...r.fields}));
+}
+
+async function addRecord(tableId, fields) {
+  const d = await fsReq('POST', `/bitable/v1/apps/${BASE_ID}/tables/${tableId}/records`, {fields});
+  return {_id: d.record?.record_id, ...fields};
+}
+
+async function updateRecord(tableId, recordId, fields) {
+  await fsReq('PUT', `/bitable/v1/apps/${BASE_ID}/tables/${tableId}/records/${recordId}`, {fields});
+}
+
+async function deleteRecord(tableId, recordId) {
+  await fsReq('DELETE', `/bitable/v1/apps/${BASE_ID}/tables/${tableId}/records/${recordId}`);
+}
+
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let S = {
+  user: null, tab: 'dashboard', memberTab: 'tasks',
+  projects:[], members:[], tasks:[], reports:[],
+  loading: true,
+  showProjectForm: false, editProjectId: null,
+  showTaskForm: false,
+  showReportForm: false,
+  taskFM: '全部', taskFD: TODAY,
+  fStatus: '全部', fMember: '全部', fDate: '',
+};
+
+// ═══════════════════════════════════
+// LOAD ALL
+// ═══════════════════════════════════
+async function loadAll() {
+  await loadTableIds();
+  const [m, p, tk, r] = await Promise.all([
+    getRecords(_tableIds.members),
+    getRecords(_tableIds.projects),
+    getRecords(_tableIds.tasks),
+    getRecords(_tableIds.reports),
+  ]);
+  S.members  = m;
+  S.projects = p.map(x => ({...x, members: parseMembersField(x.members)}));
+  S.tasks    = tk.map(x => ({...x, date: parseDate(x.date), deadline: parseDate(x.deadline)}));
+  S.reports  = r.map(x => ({...x, date: parseDate(x.date), progress: Number(x.progress)||0}));
+}
+
+function parseMembersField(v) {
+  if (!v) return [];
+  if (Array.isArray(v)) return v;
+  try { return JSON.parse(v); } catch { return v.split(',').map(s=>s.trim()).filter(Boolean); }
+}
+
+function parseDate(v) {
+  if (!v) return '';
+  // Feishu date fields return timestamp in ms
+  if (typeof v === 'number') return new Date(v).toISOString().split('T')[0];
+  if (typeof v === 'string' && v.match(/^\d{4}/)) return v.slice(0,10);
+  return v;
+}
+
+// ═══════════════════════════════════
+// TOAST
+// ═══════════════════════════════════
+function toast(msg, type='ok') {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = type==='ok'?'rgba(91,168,138,0.95)':'rgba(200,115,110,0.95)';
+  el.style.color = '#fff';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 3000);
+}
+
+// ═══════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════
+function svg(path, size=16) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+}
+const IC = {
+  dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+  plus:'M12 5v14M5 12h14', list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  user:'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z',
+  users:'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
+  briefcase:'M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2',
+  task:'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11',
+  trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',
+  check:'M20 6L9 17l-5-5',
+  edit:'M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z',
+  stats:'M18 20V10M12 20V4M6 20v-6',
+  alert:'M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01',
+  key:'M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4',
+  close:'M18 6L6 18M6 6l12 12',
+};
+
+function statusBadge(s) {
+  const c = STATUS_CFG[s]||STATUS_CFG['进行中'];
+  return `<span class="status-badge" style="color:${c.color};background:${c.bg};border:1px solid ${c.color}40"><span style="width:5px;height:5px;border-radius:50%;background:${c.color};display:inline-block"></span>${s}</span>`;
+}
+function prioTag(p) {
+  const c = PRIO_CFG[p]||PRIO_CFG['中'];
+  return `<span class="prio-tag" style="color:${c};background:${c}15;border:1px solid ${c}30">${p}优先级</span>`;
+}
+function progressBar(v) {
+  const c = v===100?'#5BA88A':v>=60?'#C8A96E':v>=30?'#8A9BB0':'#C8736E';
+  return `<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:${v}%;background:${c}"></div></div><span class="progress-label" style="color:${c}">${v}%</span></div>`;
+}
+function fld(label, req, content, col=2) {
+  return `<div class="fld" style="grid-column:span ${col}"><label>${label}${req?'<span class="req">*</span>':''}</label>${content}</div>`;
+}
+
+// ═══════════════════════════════════
+// RENDER
+// ═══════════════════════════════════
+function render() {
+  const app = document.getElementById('app');
+  if (S.loading) { app.innerHTML = `<div class="loading-screen"><div class="spinner"></div><div style="margin-top:8px">正在连接飞书数据...</div></div>`; return; }
+  if (!S.user) { app.innerHTML = renderLogin(); return; }
+  app.innerHTML = S.user.role==='partner' ? renderPartner() : renderMember();
+}
+
+// ── LOGIN ──
+function renderLogin() {
+  const opts = S.members.map(m=>`<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('');
+  return `
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px">
+    <div style="width:380px">
+      <div style="text-align:center;margin-bottom:36px">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#C8A96E,#B8924A);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-weight:800;font-size:20px;color:#1A1610;font-family:'Playfair Display',serif">SP</div>
+        <div style="font-size:18px;font-weight:600;color:#E8E2D9;font-family:'Playfair Display',serif">Susan Pu Team Daily</div>
+        <div style="font-size:12px;color:#8A9BB0;margin-top:4px;letter-spacing:1px">项目协作系统</div>
+      </div>
+      <div class="card" style="padding:28px">
+        <div class="role-switch">
+          <button class="role-btn active" id="roleMem" onclick="switchRole('member')">${svg(IC.user,14)} 团队成员</button>
+          <button class="role-btn" id="rolePart" onclick="switchRole('partner')">${svg(IC.key,14)} 合伙人</button>
+        </div>
+        <div id="memberForm">
+          ${S.members.length===0
+            ? `<div style="text-align:center;padding:16px 0;color:#8A9BB0;font-size:13px">请合伙人先登录并添加团队成员</div>`
+            : `<div class="fld" style="margin-bottom:14px"><label>您的姓名</label>
+               <select id="loginName" onchange="showPwdField()"><option value="">── 请选择 ──</option>${opts}</select></div>
+               <div class="fld" id="pwdWrap" style="display:none;margin-bottom:14px"><label>登录密码</label>
+               <input type="password" id="loginMPwd" placeholder="请输入密码"></div>`}
+        </div>
+        <div id="partnerForm" style="display:none">
+          <div class="fld" style="margin-bottom:14px"><label>合伙人密码</label>
+          <input type="password" id="loginPPwd" placeholder="请输入密码"></div>
+        </div>
+        <div id="loginErr" class="err-msg" style="display:none"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doLogin()">${svg(IC.check,15)} 进入系统</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+let _role = 'member';
+function switchRole(r) {
+  _role = r;
+  document.getElementById('roleMem').classList.toggle('active', r==='member');
+  document.getElementById('rolePart').classList.toggle('active', r==='partner');
+  document.getElementById('memberForm').style.display = r==='member'?'block':'none';
+  document.getElementById('partnerForm').style.display = r==='partner'?'block':'none';
+  document.getElementById('loginErr').style.display = 'none';
+}
+function showPwdField() {
+  const w = document.getElementById('pwdWrap');
+  if (w) w.style.display = document.getElementById('loginName').value ? 'block' : 'none';
+}
+function doLogin() {
+  const e = document.getElementById('loginErr');
+  e.style.display='none';
+  const err = m => { e.textContent=m; e.style.display='block'; };
+  if (_role==='partner') {
+    if (document.getElementById('loginPPwd').value !== PARTNER_PWD) { err('密码错误'); return; }
+    S.user = {role:'partner', name:'合伙人'}; S.tab='dashboard'; render();
+  } else {
+    const name = document.getElementById('loginName')?.value;
+    if (!name) { err('请选择姓名'); return; }
+    const m = S.members.find(x=>x.name===name);
+    if (!m) { err('找不到该成员'); return; }
+    if (!m.password) { err('合伙人尚未为您设置密码'); return; }
+    if (document.getElementById('loginMPwd').value !== m.password) { err('密码错误'); return; }
+    S.user = {role:'member', name}; S.memberTab='tasks'; render();
+  }
+}
+
+// ── TOPBAR ──
+function topbar(tabs, subtitle, isPartner) {
+  const right = isPartner
+    ? `<button class="btn-logout" onclick="S.user=null;render()">退出</button>`
+    : `<div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex;align-items:center;gap:7px;padding:4px 12px;background:rgba(91,168,138,0.1);border-radius:20px;border:1px solid rgba(91,168,138,0.2)">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(200,169,110,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:#C8A96E;font-weight:700">${S.user.name[0]}</div>
+          <span style="font-size:12px;color:#5BA88A">${S.user.name}</span>
+        </div>
+        <button class="btn-logout" onclick="S.user=null;render()">退出</button>
+      </div>`;
+  return `<div class="topbar"><div class="topbar-inner" style="max-width:${isPartner?980:800}px">
+    <div class="logo"><div class="logo-mark">SP</div><div class="logo-text">
+      <div class="t1">Susan Pu Team Daily</div>
+      <div class="t2" style="color:${isPartner?'#C8A96E':'#5BA88A'}">${subtitle}</div>
+    </div></div>
+    <div class="nav-tabs">${tabs.map(t=>`<button class="nav-tab ${S.tab===t.id?'active':''}" onclick="S.tab='${t.id}';render()">${svg(t.icon,14)} ${t.l}</button>`).join('')}</div>
+    ${right}
+  </div></div>`;
+}
+
+// ═══════════════════════════════════
+// PARTNER
+// ═══════════════════════════════════
+function renderPartner() {
+  const tabs = [
+    {id:'dashboard',l:'项目看板',icon:IC.dashboard},
+    {id:'projects',l:'项目库',icon:IC.briefcase},
+    {id:'tasks',l:'任务分配',icon:IC.task},
+    {id:'members',l:'团队成员',icon:IC.users},
+  ];
+  let body = '';
+  if (S.tab==='dashboard') body = tplDashboard();
+  else if (S.tab==='projects') body = tplProjects();
+  else if (S.tab==='tasks') body = tplTasks();
+  else if (S.tab==='members') body = tplMembers();
+  return topbar(tabs,'合伙人管理台',true) + `<div class="main">${body}</div>`;
+}
+
+function tplDashboard() {
+  const total=S.reports.length, avgP=total?Math.round(S.reports.reduce((s,r)=>s+r.progress,0)/total):0;
+  const doneToday=S.reports.filter(r=>r.date===TODAY&&r.status==='已完成').length;
+  const blocks=S.reports.filter(r=>r.blockers?.trim()).length;
+  const stats=[{l:'日报总数',v:total,c:'#C8A96E',i:IC.list},{l:'平均进度',v:avgP+'%',c:'#5BA88A',i:IC.stats},{l:'今日完成',v:doneToday,c:'#5BA88A',i:IC.check},{l:'待关注阻塞',v:blocks,c:'#C8736E',i:IC.alert}];
+  const fS=S.fStatus||'全部', fM=S.fMember||'全部', fD=S.fDate||'';
+  const memNames=['全部',...new Set(S.reports.map(r=>r.submitter))];
+  const filtered=S.reports.filter(r=>(fS==='全部'||r.status===fS)&&(fM==='全部'||r.submitter===fM)&&(!fD||r.date===fD)).sort((a,b)=>b.date.localeCompare(a.date));
+  return `
+    <div class="section-head"><h2>项目看板</h2><p>汇总所有成员日报，实时掌握整体进度</p></div>
+    <div class="grid4" style="margin-bottom:22px">${stats.map(s=>`<div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="width:36px;height:36px;border-radius:9px;background:${s.c}15;display:flex;align-items:center;justify-content:center;color:${s.c}">${svg(s.i,16)}</div><div><div style="font-size:20px;font-weight:700;color:${s.c};font-family:'Playfair Display',serif">${s.v}</div><div style="font-size:11px;color:#8A9BB0">${s.l}</div></div></div>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      <select onchange="S.fStatus=this.value;render()" style="width:auto;padding:6px 10px;font-size:12px">${['全部','进行中','已完成','待启动','阻塞中'].map(x=>`<option ${x===fS?'selected':''}>${x}</option>`).join('')}</select>
+      <select onchange="S.fMember=this.value;render()" style="width:auto;padding:6px 10px;font-size:12px">${memNames.map(x=>`<option ${x===fM?'selected':''}>${x}</option>`).join('')}</select>
+      <input type="date" value="${fD}" onchange="S.fDate=this.value;render()" style="width:auto;padding:6px 10px;font-size:12px">
+      ${(fS!=='全部'||fM!=='全部'||fD)?`<button onclick="S.fStatus='全部';S.fMember='全部';S.fDate='';render()" style="font-size:12px;color:#C8736E;background:none;border:none;cursor:pointer">清除</button>`:''}
+    </div>
+    ${filtered.length===0?`<div class="empty-state"><div class="icon">📋</div><p>${S.reports.length===0?'暂无日报':'当前筛选无数据'}</p></div>`:
+    filtered.map(r=>`<div class="card" style="margin-bottom:8px">
+      <div style="padding:14px 18px;cursor:pointer" onclick="toggleExp('rx${r._id}')">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:5px"><span style="font-size:14px;font-weight:600;color:#E8E2D9">${esc(r.project_name||'')}</span>${statusBadge(r.status||'进行中')}${prioTag(r.priority||'中')}</div>
+        <div style="display:flex;gap:14px;margin-bottom:8px;flex-wrap:wrap"><span style="font-size:12px;color:#8A9BB0">👤 ${esc(r.submitter||'')}</span><span style="font-size:12px;color:#8A9BB0">🏢 ${esc(r.client_name||'')}</span><span style="font-size:12px;color:#8A9BB0">📅 ${r.date||''}</span></div>
+        ${progressBar(r.progress||0)}
+      </div>
+      <div class="expand-content" id="rx${r._id}">
+        <div class="grid2" style="padding-top:13px">
+          <div class="col2"><div style="font-size:11px;color:#8A9BB0;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.8px">今日工作</div><p style="font-size:12px;color:#C8C0B4;line-height:1.7;white-space:pre-wrap">${esc(r.today_work||'')}</p></div>
+          <div><div style="font-size:11px;color:#8A9BB0;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.8px">阻塞事项</div><p style="font-size:12px;color:#C8C0B4;line-height:1.7">${esc(r.blockers||'—')}</p></div>
+          <div><div style="font-size:11px;color:#8A9BB0;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.8px">明日计划</div><p style="font-size:12px;color:#C8C0B4;line-height:1.7">${esc(r.next_steps||'—')}</p></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn btn-danger" style="padding:5px 12px" onclick="delReport('${r._id}')">${svg(IC.trash,13)} 删除</button></div>
+      </div>
+    </div>`).join('')}`;
+}
+
+function tplProjects() {
+  const ep = S.editProjectId ? S.projects.find(p=>p._id===S.editProjectId) : null;
+  const mNames = S.members.map(m=>m.name);
+  const form = S.showProjectForm ? `<div class="card" style="padding:22px;margin-bottom:18px">
+    <div style="font-size:13px;font-weight:600;color:#C8A96E;margin-bottom:14px">${ep?'编辑项目':'新增项目'}</div>
+    <div class="grid2">
+      ${fld('项目名称',true,`<input type="text" id="pjN" value="${esc(ep?.name||'')}">`,2)}
+      ${fld('委托客户',true,`<input type="text" id="pjC" value="${esc(ep?.client||'')}">`,2)}
+      ${fld('项目类型',false,`<select id="pjT">${PROJECT_TYPES.map(t=>`<option ${(ep?.type||'')==t?'selected':''}>${t}</option>`).join('')}</select>`,1)}
+      ${fld('当前状态',false,`<select id="pjS">${Object.keys(STATUS_CFG).map(s=>`<option ${(ep?.status||'进行中')==s?'selected':''}>${s}</option>`).join('')}</select>`,1)}
+      ${fld('优先级',false,`<select id="pjP">${['高','中','低'].map(p=>`<option ${(ep?.priority||'中')==p?'selected':''}>${p}</option>`).join('')}</select>`,1)}
+      ${fld('项目简介',false,`<textarea id="pjD" rows="2">${esc(ep?.desc||'')}</textarea>`,2)}
+      <div class="fld col2"><label>参与成员</label><div style="display:flex;flex-wrap:wrap;gap:7px" id="mbWrap">
+        ${mNames.length===0?'<span style="font-size:12px;color:#8A9BB0">请先添加成员</span>':
+          mNames.map(m=>{const sel=ep?.members?.includes(m);return `<button type="button" class="btn" id="mb_${m}" onclick="toggleMb('${m}')" style="padding:5px 12px;border-radius:20px;font-size:12px;border:1px solid;background:${sel?'rgba(200,169,110,0.2)':'rgba(255,255,255,0.04)'};border-color:${sel?'#C8A96E':'rgba(255,255,255,0.1)'};color:${sel?'#C8A96E':'#8A9BB0'}">${m}</button>`;}).join('')}
+      </div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="S.showProjectForm=false;S.editProjectId=null;render()">取消</button>
+      <button class="btn btn-primary" onclick="saveProject()">${svg(IC.check,14)} 保存</button>
+    </div>
+  </div>` : '';
+  return `
+    <div class="section-head"><h2>项目库</h2><p>管理所有承接项目，为项目指定负责成员</p></div>
+    ${!S.showProjectForm?`<div style="margin-bottom:18px"><button class="btn btn-primary" onclick="S.showProjectForm=true;S.editProjectId=null;render()">${svg(IC.plus,15)} 新增项目</button></div>`:''}
+    ${form}
+    ${S.projects.length===0?`<div class="empty-state"><div class="icon">📁</div><p>暂无项目</p></div>`:
+    S.projects.map(p=>`<div class="card" style="margin-bottom:8px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="flex:1">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:5px"><span style="font-size:14px;font-weight:600;color:#E8E2D9">${esc(p.name||'')}</span>${statusBadge(p.status||'进行中')}${prioTag(p.priority||'中')}<span style="font-size:11px;color:#8A9BB0">${p.type||''}</span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><span style="font-size:12px;color:#8A9BB0">客户：${esc(p.client||'')}</span><span style="font-size:12px;color:#8A9BB0">成员：${p.members?.length?p.members.join('、'):'未分配'}</span></div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost" style="padding:5px 10px" onclick="editProject('${p._id}')">${svg(IC.edit,13)}</button>
+        <button class="btn btn-danger" style="padding:5px 10px" onclick="delProject('${p._id}')">${svg(IC.trash,13)}</button>
+      </div>
+    </div>`).join('')}`;
+}
+
+function tplTasks() {
+  const fM=S.taskFM||'全部', fD=S.taskFD||TODAY;
+  const mNames=['全部',...S.members.map(m=>m.name)];
+  const filtered=S.tasks.filter(t=>(fM==='全部'||t.assignee===fM)&&(!fD||t.date===fD)).sort((a,b)=>b.date.localeCompare(a.date));
+  const modal = S.showTaskForm ? `<div class="modal-overlay" onclick="if(event.target===this){S.showTaskForm=false;render()}">
+    <div class="modal-box" style="max-width:560px">
+      <div class="modal-header"><span class="modal-title">分配任务</span><button class="modal-close" onclick="S.showTaskForm=false;render()">✕</button></div>
+      <div class="grid2">
+        ${fld('所属项目',true,`<select id="tkPj"><option value="">── 请选择 ──</option>${S.projects.map(p=>`<option value="${p._id}|${esc(p.name)}|${esc(p.client||'')}">${esc(p.name)}</option>`).join('')}</select>`)}
+        ${fld('分配给',true,`<select id="tkAs"><option value="">── 请选择 ──</option>${S.members.map(m=>`<option>${esc(m.name)}</option>`).join('')}</select>`)}
+        ${fld('任务日期',false,`<input type="date" id="tkDt" value="${TODAY}">`,1)}
+        ${fld('截止日期',false,`<input type="date" id="tkDl">`,1)}
+        ${fld('优先级',false,`<select id="tkPr">${['高','中','低'].map(p=>`<option>${p}</option>`).join('')}</select>`,1)}
+        ${fld('任务内容',true,`<textarea id="tkDs" rows="4" placeholder="具体任务要求..."></textarea>`)}
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="S.showTaskForm=false;render()">取消</button>
+        <button class="btn btn-primary" onclick="saveTask()">${svg(IC.check,14)} 确认分配</button>
+      </div>
+    </div>
+  </div>` : '';
+  return `
+    <div class="section-head"><h2>任务分配</h2><p>向成员分配具体任务，成员可在个人工作台查看</p></div>
+    <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select onchange="S.taskFM=this.value;render()" style="width:auto;padding:6px 10px;font-size:12px">${mNames.map(m=>`<option ${m===fM?'selected':''}>${m}</option>`).join('')}</select>
+        <input type="date" value="${fD}" onchange="S.taskFD=this.value;render()" style="width:auto;padding:6px 10px;font-size:12px">
+      </div>
+      <button class="btn btn-primary" onclick="S.showTaskForm=true;render()">${svg(IC.plus,15)} 分配任务</button>
+    </div>
+    ${modal}
+    ${filtered.length===0?`<div class="empty-state"><div class="icon">📋</div><p>${S.tasks.length===0?'暂无任务':'当前筛选无数据'}</p></div>`:
+    filtered.map(t=>{const pc=PRIO_CFG[t.priority]||PRIO_CFG['中'];return `<div class="card" style="margin-bottom:8px;padding:14px 18px;border-left:3px solid ${pc}">
+      <div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start">
+        <div style="flex:1">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:#E8E2D9">${esc(t.project_name||'')}</span>${prioTag(t.priority||'中')}</div>
+          <p style="font-size:13px;color:#C8C0B4;line-height:1.6;margin-bottom:8px">${esc(t.description||'')}</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap"><span style="font-size:11px;color:#C8A96E">👤 ${esc(t.assignee||'')}</span><span style="font-size:11px;color:#8A9BB0">📅 ${t.date||''}</span>${t.deadline?`<span style="font-size:11px;color:#C8736E">⏰ 截止 ${t.deadline}</span>`:''}<span style="font-size:11px;color:#8A9BB0">🏢 ${esc(t.client_name||'')}</span></div>
+        </div>
+        <button class="btn btn-danger" style="padding:5px 10px;flex-shrink:0" onclick="delTask('${t._id}')">${svg(IC.trash,13)}</button>
+      </div>
+    </div>`;}).join('')}`;
+}
+
+function tplMembers() {
+  return `
+    <div class="section-head"><h2>团队成员</h2><p>管理成员名单及登录密码</p></div>
+    <div class="card" style="padding:18px;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:600;color:#C8A96E;margin-bottom:12px">添加新成员</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:flex-end">
+        <div class="fld"><label>姓名 <span class="req">*</span></label><input type="text" id="nMN" placeholder="成员姓名"></div>
+        <div class="fld"><label>职位</label><input type="text" id="nMT" placeholder="律师 / 助理 等"></div>
+        <div class="fld"><label>登录密码 <span class="req">*</span></label><input type="text" id="nMP" placeholder="设置初始密码"></div>
+        <button class="btn btn-primary" onclick="addMember()">${svg(IC.plus,14)} 添加</button>
+      </div>
+      <div style="font-size:11px;color:#8A9BB0;margin-top:8px">💡 设置后私下告知成员，成员凭姓名+密码登录</div>
+    </div>
+    ${S.members.length===0?`<div style="text-align:center;padding:40px 0;color:#8A9BB0;font-size:13px">暂无成员</div>`:
+    S.members.map(m=>`<div class="card" style="padding:14px 18px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(200,169,110,0.15);display:flex;align-items:center;justify-content:center;font-size:14px;color:#C8A96E;font-weight:600">${esc(m.name[0])}</div>
+          <div><div style="font-size:13px;font-weight:600;color:#E8E2D9">${esc(m.name)}</div><div style="font-size:11px;color:#8A9BB0">${esc(m.title||'')}</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:12px;color:#8A9BB0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:4px 10px">密码：<span style="color:#C8A96E">${esc(m.password||'未设置')}</span></div>
+          <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="resetPwd('${m._id}','${esc(m.name)}')">${svg(IC.edit,12)} 重置</button>
+          <button onclick="delMember('${m._id}')" style="background:none;border:none;color:#8A9BB0;cursor:pointer;padding:4px">${svg(IC.trash,13)}</button>
+        </div>
+      </div>
+    </div>`).join('')}`;
+}
+
+// ═══════════════════════════════════
+// MEMBER VIEW
+// ═══════════════════════════════════
+function renderMember() {
+  const name=S.user.name;
+  const myP=S.projects.filter(p=>p.members?.includes(name));
+  const myT=S.tasks.filter(t=>t.assignee===name).sort((a,b)=>b.date.localeCompare(a.date));
+  const myR=S.reports.filter(r=>r.submitter===name).sort((a,b)=>b.date.localeCompare(a.date));
+  const todayT=myT.filter(t=>t.date===TODAY);
+
+  const tabBar=`<div class="tab-bar">
+    ${[{id:'tasks',l:'今日任务',i:IC.task,n:todayT.length},{id:'projects',l:'我的项目',i:IC.briefcase,n:myP.length},{id:'history',l:'日报记录',i:IC.list,n:myR.length}].map(t=>`
+    <button class="tab-item ${S.memberTab===t.id?'active':''}" onclick="S.memberTab='${t.id}';render()">
+      ${svg(t.i,14)} ${t.l} ${t.n>0?`<span class="tab-badge">${t.n}</span>`:''}
+    </button>`).join('')}</div>`;
+
+  const modal = S.showReportForm ? `<div class="modal-overlay" onclick="if(event.target===this){S.showReportForm=false;render()}">
+    <div class="modal-box" style="max-width:580px">
+      <div class="modal-header"><span class="modal-title">提交今日日报</span><button class="modal-close" onclick="S.showReportForm=false;render()">✕</button></div>
+      ${myP.length===0?`<div style="text-align:center;padding:20px;color:#C8736E;font-size:13px">您尚未被分配到任何项目，请联系合伙人</div>`:`
+      <div class="grid2">
+        ${fld('所属项目',true,`<select id="rpPj"><option value="">── 请选择 ──</option>${myP.map(p=>`<option value="${p._id}|${esc(p.name)}|${esc(p.client||'')}|${esc(p.type||'')}">${esc(p.name)}</option>`).join('')}</select>`)}
+        ${fld('当前状态',false,`<select id="rpSt">${Object.keys(STATUS_CFG).map(s=>`<option>${s}</option>`).join('')}</select>`)}
+        ${fld('完成进度',false,`<div><input type="range" id="rpPg" min="0" max="100" step="10" value="50" oninput="document.getElementById('rpPgL').textContent=this.value+'%'"><span id="rpPgL" style="font-size:12px;color:#C8A96E;margin-left:8px">50%</span></div>`)}
+        ${fld('今日工作内容',true,`<textarea id="rpWk" rows="4" placeholder="今日完成的具体工作..."></textarea>`)}
+        ${fld('阻塞 / 需支持',false,`<textarea id="rpBl" rows="3" placeholder="如有阻塞请说明..."></textarea>`)}
+        ${fld('明日计划',false,`<textarea id="rpNx" rows="3" placeholder="明日计划..."></textarea>`)}
+        ${fld('补充备注',false,`<textarea id="rpNt" rows="2" placeholder="其他说明..."></textarea>`)}
+      </div>`}
+      <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="S.showReportForm=false;render()">取消</button>
+        ${myP.length>0?`<button class="btn btn-primary" id="rpBtn" onclick="submitReport()">${svg(IC.check,14)} 提交日报</button>`:''}
+      </div>
+    </div>
+  </div>` : '';
+
+  let content='';
+  if (S.memberTab==='tasks') {
+    if (myT.length===0) content=`<div class="empty-state"><div class="icon">✅</div><p>暂无分配任务</p></div>`;
+    else {
+      [{label:`今日任务（${TODAY}）`,items:myT.filter(t=>t.date===TODAY)},{label:'往期任务',items:myT.filter(t=>t.date!==TODAY)}]
+        .filter(g=>g.items.length>0)
+        .forEach(g=>{
+          const pc_items=g.items.map(t=>{const pc=PRIO_CFG[t.priority]||PRIO_CFG['中'];return `<div class="card" style="margin-bottom:8px;padding:14px 18px;border-left:3px solid ${pc}"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:#E8E2D9">${esc(t.project_name||'')}</span>${prioTag(t.priority||'中')}</div><p style="font-size:13px;color:#C8C0B4;line-height:1.6;margin-bottom:8px">${esc(t.description||'')}</p><div style="display:flex;gap:12px;flex-wrap:wrap"><span style="font-size:11px;color:#8A9BB0">客户：${esc(t.client_name||'')}</span><span style="font-size:11px;color:#8A9BB0">📅 ${t.date||''}</span>${t.deadline?`<span style="font-size:11px;color:#C8736E">⏰ 截止：${t.deadline}</span>`:''}</div></div>`;}).join('');
+          content+=`<div style="margin-bottom:20px"><div style="font-size:11px;color:#8A9BB0;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px">${g.label}</div>${pc_items}</div>`;
+        });
+    }
+  } else if (S.memberTab==='projects') {
+    content=myP.length===0?`<div class="empty-state"><p>尚未被分配到任何项目</p></div>`:myP.map(p=>{
+      const latest=myR.find(r=>r.project_name===p.name);
+      return `<div class="card" style="padding:16px 18px;margin-bottom:8px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:5px"><span style="font-size:14px;font-weight:600;color:#E8E2D9">${esc(p.name||'')}</span>${statusBadge(p.status||'进行中')}<span style="font-size:11px;color:#8A9BB0">${p.type||''}</span></div><div style="font-size:12px;color:#8A9BB0;margin-bottom:6px">客户：${esc(p.client||'')} · 共 ${p.members?.length||0} 位成员参与</div>${p.desc?`<p style="font-size:12px;color:rgba(138,155,176,0.6);line-height:1.6;margin-bottom:8px">${esc(p.desc)}</p>`:''}${latest?`<div style="padding:10px 12px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid rgba(255,255,255,0.06)"><div style="font-size:11px;color:#8A9BB0;margin-bottom:6px">我的最新进度（${latest.date}）</div>${progressBar(latest.progress||0)}</div>`:''}</div>`;
+    }).join('');
+  } else {
+    content=myR.length===0?`<div class="empty-state"><p>暂无日报记录</p></div>`:myR.map(r=>`<div class="card" style="padding:14px 18px;margin-bottom:8px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><span style="font-size:14px;font-weight:600;color:#E8E2D9">${esc(r.project_name||'')}</span>${statusBadge(r.status||'进行中')}<span style="font-size:12px;color:#8A9BB0">📅 ${r.date||''}</span></div>${progressBar(r.progress||0)}<p style="margin:8px 0 0;font-size:13px;color:#C8C0B4;line-height:1.6">${esc(r.today_work||'')}</p>${r.blockers?`<p style="margin:6px 0 0;font-size:12px;color:#C8736E">⚠️ ${esc(r.blockers)}</p>`:''}</div>`).join('');
+  }
+
+  return `<div class="topbar"><div class="topbar-inner" style="max-width:800px">
+    <div class="logo"><div class="logo-mark">SP</div><div class="logo-text"><div class="t1">Susan Pu Team Daily</div><div class="t2" style="color:#5BA88A">团队成员工作台</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:7px;padding:4px 12px;background:rgba(91,168,138,0.1);border-radius:20px;border:1px solid rgba(91,168,138,0.2)"><div style="width:20px;height:20px;border-radius:50%;background:rgba(200,169,110,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:#C8A96E;font-weight:700">${name[0]}</div><span style="font-size:12px;color:#5BA88A">${name}</span></div>
+      <button class="btn-logout" onclick="S.user=null;render()">退出</button>
+    </div>
+  </div></div>
+  <div class="main" style="max-width:800px">
+    <div class="welcome-banner"><div><div style="font-size:16px;font-weight:600;color:#E8E2D9;font-family:'Playfair Display',serif">你好，${name} 👋</div><div style="font-size:12px;color:#8A9BB0;margin-top:3px">${TODAY} · 今日待办 ${todayT.length} 项</div></div>
+    <button class="btn btn-primary" onclick="S.showReportForm=true;render()">${svg(IC.plus,15)} 提交今日日报</button></div>
+    ${modal}${tabBar}${content}
+  </div>`;
+}
+
+// ═══════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════
+function toggleExp(id) { const e=document.getElementById(id); if(e) e.style.display=e.style.display==='none'||!e.style.display?'block':'none'; }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// Selected members for project form
+let _selMb = [];
+function toggleMb(name) {
+  const btn=document.getElementById('mb_'+name);
+  if (!btn) return;
+  const i=_selMb.indexOf(name);
+  if (i>=0) { _selMb.splice(i,1); btn.style.background='rgba(255,255,255,0.04)'; btn.style.borderColor='rgba(255,255,255,0.1)'; btn.style.color='#8A9BB0'; }
+  else { _selMb.push(name); btn.style.background='rgba(200,169,110,0.2)'; btn.style.borderColor='#C8A96E'; btn.style.color='#C8A96E'; }
+}
+
+function editProject(id) {
+  S.editProjectId=id; S.showProjectForm=true;
+  const p=S.projects.find(x=>x._id===id);
+  _selMb=p?.members?[...p.members]:[];
+  render();
+}
+
+async function saveProject() {
+  const name=document.getElementById('pjN')?.value?.trim();
+  const client=document.getElementById('pjC')?.value?.trim();
+  if (!name||!client) { toast('请填写项目名称和客户','err'); return; }
+  const fields = {
+    name, client,
+    type: document.getElementById('pjT')?.value||'',
+    status: document.getElementById('pjS')?.value||'进行中',
+    priority: document.getElementById('pjP')?.value||'中',
+    desc: document.getElementById('pjD')?.value||'',
+    members: JSON.stringify(_selMb),
+  };
+  try {
+    if (S.editProjectId) {
+      await updateRecord(_tableIds.projects, S.editProjectId, fields);
+      S.projects=S.projects.map(p=>p._id===S.editProjectId?{...p,...fields,members:_selMb}:p);
+      toast('项目已更新');
+    } else {
+      const r=await addRecord(_tableIds.projects, fields);
+      S.projects.push({...r, members:_selMb});
+      toast('项目已添加');
+    }
+    S.showProjectForm=false; S.editProjectId=null; render();
+  } catch(e) { toast('保存失败：'+e.message,'err'); }
+}
+
+async function delProject(id) {
+  if (!confirm('确认删除？')) return;
+  try { await deleteRecord(_tableIds.projects, id); S.projects=S.projects.filter(p=>p._id!==id); toast('已删除'); render(); }
+  catch(e) { toast('删除失败','err'); }
+}
+
+async function saveTask() {
+  const pv=document.getElementById('tkPj')?.value;
+  const as=document.getElementById('tkAs')?.value;
+  const ds=document.getElementById('tkDs')?.value?.trim();
+  if (!pv||!as||!ds) { toast('请填写必填项','err'); return; }
+  const [,pn,cn]=pv.split('|');
+  const fields={project_name:pn,client_name:cn,assignee:as,date:document.getElementById('tkDt')?.value||TODAY,deadline:document.getElementById('tkDl')?.value||'',priority:document.getElementById('tkPr')?.value||'中',description:ds};
+  try { const r=await addRecord(_tableIds.tasks,fields); S.tasks.push({...r,date:fields.date,deadline:fields.deadline}); S.showTaskForm=false; toast('任务已分配'); render(); }
+  catch(e) { toast('保存失败：'+e.message,'err'); }
+}
+
+async function delTask(id) {
+  if (!confirm('确认删除？')) return;
+  try { await deleteRecord(_tableIds.tasks,id); S.tasks=S.tasks.filter(t=>t._id!==id); toast('已删除'); render(); }
+  catch(e) { toast('删除失败','err'); }
+}
+
+async function addMember() {
+  const name=document.getElementById('nMN')?.value?.trim();
+  const pwd=document.getElementById('nMP')?.value?.trim();
+  if (!name||!pwd) { toast('请填写姓名和密码','err'); return; }
+  if (S.members.find(m=>m.name===name)) { toast('该成员已存在','err'); return; }
+  const fields={name,title:document.getElementById('nMT')?.value?.trim()||'律师',password:pwd};
+  try { const r=await addRecord(_tableIds.members,fields); S.members.push(r); toast('成员已添加'); render(); }
+  catch(e) { toast('保存失败：'+e.message,'err'); }
+}
+
+async function delMember(id) {
+  if (!confirm('确认删除？')) return;
+  try { await deleteRecord(_tableIds.members,id); S.members=S.members.filter(m=>m._id!==id); toast('已删除'); render(); }
+  catch(e) { toast('删除失败','err'); }
+}
+
+async function resetPwd(id, name) {
+  const pwd=prompt(`重置 ${name} 的密码：`);
+  if (!pwd?.trim()) return;
+  try { await updateRecord(_tableIds.members,id,{password:pwd.trim()}); S.members=S.members.map(m=>m._id===id?{...m,password:pwd.trim()}:m); toast('密码已重置'); render(); }
+  catch(e) { toast('重置失败','err'); }
+}
+
+async function submitReport() {
+  const pv=document.getElementById('rpPj')?.value;
+  const wk=document.getElementById('rpWk')?.value?.trim();
+  if (!pv||!wk) { toast('请选择项目并填写工作内容','err'); return; }
+  const [,pn,cn,pt]=pv.split('|');
+  const btn=document.getElementById('rpBtn');
+  if (btn) { btn.disabled=true; btn.textContent='提交中...'; }
+  const fields={submitter:S.user.name,date:TODAY,project_name:pn,client_name:cn,project_type:pt||'',status:document.getElementById('rpSt')?.value||'进行中',priority:'中',progress:parseInt(document.getElementById('rpPg')?.value||50),today_work:wk,blockers:document.getElementById('rpBl')?.value||'',next_steps:document.getElementById('rpNx')?.value||'',notes:document.getElementById('rpNt')?.value||''};
+  try { const r=await addRecord(_tableIds.reports,fields); S.reports.push({...r,date:TODAY,progress:fields.progress}); S.showReportForm=false; toast('日报已提交 ✓'); render(); }
+  catch(e) { if(btn){btn.disabled=false;btn.innerHTML='提交日报';} toast('提交失败：'+e.message,'err'); }
+}
+
+async function delReport(id) {
+  if (!confirm('确认删除？')) return;
+  try { await deleteRecord(_tableIds.reports,id); S.reports=S.reports.filter(r=>r._id!==id); toast('已删除'); render(); }
+  catch(e) { toast('删除失败','err'); }
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+(async()=>{
+  render();
+  try {
+    await loadAll();
+  } catch(e) {
+    document.getElementById('app').innerHTML=`<div class="loading-screen"><div style="color:#C8736E;font-size:14px;text-align:center;max-width:400px"><div style="font-size:32px;margin-bottom:16px">⚠️</div><div style="font-weight:600;margin-bottom:8px">连接失败</div><div style="font-size:12px;color:#8A9BB0;line-height:1.7">${esc(e.message)}<br><br>请检查：<br>1. 飞书开放平台应用权限是否已开启<br>2. 应用是否已发布<br>3. 网络连接是否正常</div></div></div>`;
+    return;
+  }
+  S.loading=false;
+  render();
+})();
+</script>
+</body>
+</html>
